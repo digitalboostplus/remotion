@@ -5,3 +5,15 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+
+# Agent and IDE folders
+.agent/
+.agents/
+.claude/
+.codex/
+.cursor/
+.gemini/
+.windsurf/
+
+# Windows temp file
+nul

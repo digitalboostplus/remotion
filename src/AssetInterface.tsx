@@ -64,6 +64,7 @@ export const AssetInterface: React.FC = () => {
     }, []);
 
     const handleDeleteAsset = useCallback((asset: Asset) => {
+        URL.revokeObjectURL(asset.url);
         setAssets((prev) => prev.filter((a) => a.id !== asset.id));
         setSelectedAssets((prev) => {
             const next = new Set(prev);

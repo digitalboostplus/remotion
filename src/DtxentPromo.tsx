@@ -539,6 +539,7 @@ const EventGallery: React.FC = () => {
               }}
             >
               <div style={{
+                position: "relative",
                 borderRadius: 20,
                 overflow: "hidden",
                 width: 380,

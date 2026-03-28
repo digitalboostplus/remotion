@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { AbsoluteFill } from 'remotion';
 import { loadFont as loadGoogleFont } from '@remotion/google-fonts/Inter';
 import { AssetUploader } from './components/AssetUploader';
@@ -25,11 +25,12 @@ const getAssetType = (file: File): Asset['type'] => {
     if (file.type.startsWith('image/')) return 'image';
     if (file.type.startsWith('video/')) return 'video';
     if (file.type.startsWith('audio/')) return 'audio';
+    const lowerName = file.name.toLowerCase();
     if (
-        file.name.endsWith('.ttf') ||
-        file.name.endsWith('.otf') ||
-        file.name.endsWith('.woff') ||
-        file.name.endsWith('.woff2')
+        lowerName.endsWith('.ttf') ||
+        lowerName.endsWith('.otf') ||
+        lowerName.endsWith('.woff') ||
+        lowerName.endsWith('.woff2')
     ) {
         return 'font';
     }
@@ -74,11 +75,13 @@ export const AssetInterface: React.FC = () => {
         });
     }, []);
 
+    const assetsRef = useRef<Asset[]>([]);
+    assetsRef.current = assets;
     useEffect(() => {
         return () => {
-            assets.forEach((asset) => URL.revokeObjectURL(asset.url));
+            assetsRef.current.forEach((asset) => URL.revokeObjectURL(asset.url));
         };
-    }, [assets]);
+    }, []);
 
     const filteredAssets =
         activeCategory === 'all'

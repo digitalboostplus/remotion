@@ -85,7 +85,7 @@ export const AssetPreview: React.FC<AssetPreviewProps> = ({
     const [isHovered, setIsHovered] = useState(false);
 
     const formattedSize = useMemo(() => {
-        if (!asset.size) return '';
+        if (asset.size == null) return '';
         if (asset.size < 1024) return `${asset.size} B`;
         if (asset.size < 1024 * 1024) return `${(asset.size / 1024).toFixed(1)} KB`;
         return `${(asset.size / (1024 * 1024)).toFixed(1)} MB`;

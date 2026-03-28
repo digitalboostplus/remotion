@@ -3,9 +3,7 @@ import { Composition } from "remotion";
 import { DtxentPromo } from "./DtxentPromo";
 import { AssetInterface } from "./AssetInterface";
 
-// Total: (4 + 5 + 4.5 + 5 + 4.5) * 30 = 690 frames
-// Minus 4 transitions * 15 frames each = 60 frames
-// = 630 frames = 21 seconds
+// Total: (4 + 5 + 4.5 + 5 + 4.5) * 30 = 690 frames @ 30fps = 23s
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -13,7 +11,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="DtxentPromo"
         component={DtxentPromo}
-        durationInFrames={630}
+        durationInFrames={690}
         fps={30}
         width={1920}
         height={1080}

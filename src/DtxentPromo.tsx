@@ -285,28 +285,28 @@ const TaglineScene: React.FC = () => {
 
 
 // ─── Scene 3: Services Showcase ───
+const SERVICES = [
+  { icon: "\uf001", label: "Live Concerts", img: "ServiceConcert.png" },
+  { icon: "\uf0b1", label: "Comedy Shows", img: "Comedy.png" },
+  { icon: "\uf2cd", label: "Pool Parties", img: "PoolParty.png" },
+  { icon: "\uf073", label: "Festival Events", img: "festival.png" },
+] as const;
+
 const ServicesScene: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-
-  const services = [
-    { icon: "\uf001", label: "Live Concerts", img: "ServiceConcert.png" },
-    { icon: "\uf0b1", label: "Comedy Shows", img: "Comedy.png" },
-    { icon: "\uf2cd", label: "Pool Parties", img: "PoolParty.png" },
-    { icon: "\uf073", label: "Festival Events", img: "festival.png" },
-  ];
 
   // Calculate which background to show (cycling every 1.5 seconds)
   const cycleDuration = Math.round(1.125 * fps); // 4.5s total / 4 services
   const activeServiceIndex = Math.min(
     Math.floor(frame / cycleDuration),
-    services.length - 1
+    SERVICES.length - 1
   );
 
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.black }}>
       {/* Background Image Cycling */}
-      {services.map((service, i) => {
+      {SERVICES.map((service, i) => {
         const opacity = interpolate(
           frame,
           [i * cycleDuration - 5, i * cycleDuration, (i + 1) * cycleDuration - 5, (i + 1) * cycleDuration],
@@ -363,7 +363,7 @@ const ServicesScene: React.FC = () => {
           height: "100%",
         }}
       >
-        {services.map((service, i) => {
+        {SERVICES.map((service, i) => {
           const delay = i * 0.2 * fps;
           const isSelected = activeServiceIndex === i;
 
@@ -449,16 +449,16 @@ const ServicesScene: React.FC = () => {
 
 
 // ─── Scene 4: Event Gallery ───
+const EVENTS = [
+  { img: "event1.jpg", name: "TY Myers" },
+  { img: "event2.webp", name: "Los Angeles Azules" },
+  { img: "event3.webp", name: "Alejandro Sanz" },
+  { img: "event4.jpeg", name: "High Tide Pool Party" },
+] as const;
+
 const EventGallery: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-
-  const events = [
-    { img: "event1.jpg", name: "TY Myers" },
-    { img: "event2.webp", name: "Los Angeles Azules" },
-    { img: "event3.webp", name: "Alejandro Sanz" },
-    { img: "event4.jpeg", name: "High Tide Pool Party" },
-  ];
 
   // Slow pan to center the active card
   const panX = interpolate(frame, [0, 4 * fps], [100, -50], {
@@ -508,7 +508,7 @@ const EventGallery: React.FC = () => {
           perspective: 1000,
         }}
       >
-        {events.map((event, i) => {
+        {EVENTS.map((event, i) => {
           const delay = i * 0.15 * fps;
           const cardOpacity = interpolate(
             frame,
@@ -606,6 +606,12 @@ const EventGallery: React.FC = () => {
 };
 
 // ─── Scene 5: CTA / Closing ───
+const SOCIALS = [
+  { icon: "\uf09a", label: "Facebook" },
+  { icon: "\uf16d", label: "Instagram" },
+  { icon: "\uf167", label: "YouTube" },
+] as const;
+
 const ClosingScene: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -632,13 +638,6 @@ const ClosingScene: React.FC = () => {
     extrapolateRight: "clamp",
     extrapolateLeft: "clamp",
   });
-
-  // Nerd Font icons for social
-  const socials = [
-    { icon: "\uf09a", label: "Facebook" },
-    { icon: "\uf16d", label: "Instagram" },
-    { icon: "\uf167", label: "YouTube" },
-  ];
 
   const socialOpacity = interpolate(
     frame,
@@ -729,7 +728,7 @@ const ClosingScene: React.FC = () => {
             marginTop: 10,
           }}
         >
-          {socials.map((s, i) => (
+          {SOCIALS.map((s, i) => (
             <span
               key={i}
               style={{

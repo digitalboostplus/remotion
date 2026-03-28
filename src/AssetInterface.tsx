@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import { AbsoluteFill } from 'remotion';
 import { loadFont as loadGoogleFont } from '@remotion/google-fonts/Inter';
 import { AssetUploader } from './components/AssetUploader';
@@ -10,7 +10,7 @@ const { fontFamily: interFamily } = loadGoogleFont('normal', {
     subsets: ['latin'],
 });
 
-type AssetCategory = 'all' | 'image' | 'video' | 'audio' | 'font';
+type AssetCategory = 'all' | 'image' | 'video' | 'audio' | 'font' | 'unknown';
 
 const CATEGORIES: { key: AssetCategory; label: string }[] = [
     { key: 'all', label: 'All Assets' },
@@ -18,6 +18,7 @@ const CATEGORIES: { key: AssetCategory; label: string }[] = [
     { key: 'video', label: 'Videos' },
     { key: 'audio', label: 'Audio' },
     { key: 'font', label: 'Fonts' },
+    { key: 'unknown', label: 'Other' },
 ];
 
 const getAssetType = (file: File): Asset['type'] => {
@@ -32,7 +33,7 @@ const getAssetType = (file: File): Asset['type'] => {
     ) {
         return 'font';
     }
-    return 'image'; // Default fallback
+    return 'unknown';
 };
 
 export const AssetInterface: React.FC = () => {
@@ -64,6 +65,7 @@ export const AssetInterface: React.FC = () => {
     }, []);
 
     const handleDeleteAsset = useCallback((asset: Asset) => {
+        URL.revokeObjectURL(asset.url);
         setAssets((prev) => prev.filter((a) => a.id !== asset.id));
         setSelectedAssets((prev) => {
             const next = new Set(prev);
@@ -71,6 +73,12 @@ export const AssetInterface: React.FC = () => {
             return next;
         });
     }, []);
+
+    useEffect(() => {
+        return () => {
+            assets.forEach((asset) => URL.revokeObjectURL(asset.url));
+        };
+    }, [assets]);
 
     const filteredAssets =
         activeCategory === 'all'

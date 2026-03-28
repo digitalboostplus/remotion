@@ -3,7 +3,7 @@ import React, { useState, useMemo } from 'react';
 export interface Asset {
     id: string;
     name: string;
-    type: 'image' | 'video' | 'audio' | 'font';
+    type: 'image' | 'video' | 'audio' | 'font' | 'unknown';
     url: string;
     size?: number;
 }
@@ -25,6 +25,7 @@ const getTypeColor = (type: Asset['type']) => {
             return '#FF9500';
         case 'font':
             return '#5856D6';
+        case 'unknown':
         default:
             return '#86868B';
     }
@@ -61,6 +62,13 @@ const getTypeIcon = (type: Asset['type']) => {
                     <polyline points="4,7 4,4 20,4 20,7" />
                     <line x1="9" y1="20" x2="15" y2="20" />
                     <line x1="12" y1="4" x2="12" y2="20" />
+                </svg>
+            );
+        case 'unknown':
+            return (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14,2 14,8 20,8" />
                 </svg>
             );
         default:
@@ -134,11 +142,16 @@ export const AssetPreview: React.FC<AssetPreviewProps> = ({
                         }}
                     />
                 )}
-                {(asset.type === 'audio' || asset.type === 'font') && (
+                {(asset.type === 'audio' || asset.type === 'font' || asset.type === 'unknown') && (
                     <div style={{ color: getTypeColor(asset.type), opacity: 0.6 }}>
                         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                             {asset.type === 'audio' ? (
                                 <path d="M9 18V5l12-2v13M6 18a3 3 0 1 0 0-1M18 16a3 3 0 1 0 0-1" />
+                            ) : asset.type === 'unknown' ? (
+                                <>
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <polyline points="14,2 14,8 20,8" />
+                                </>
                             ) : (
                                 <>
                                     <polyline points="4,7 4,4 20,4 20,7" />
